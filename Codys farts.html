@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cody's Fart Responsibility Assessment</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1e1e2f, #3a3a5a);
+      color: #f1f1f1;
+      padding: 40px;
+    }
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: #2b2b44;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+    h1, h2 { text-align: center; color: #ffcc70; }
+    img {
+      display: block;
+      margin: 20px auto;
+      width: 180px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    }
+    .question { margin-top: 20px; }
+    label { display: block; margin: 6px 0; cursor: pointer; }
+    input[type="text"] {
+      width: 100%;
+      padding: 8px;
+      border-radius: 6px;
+      border: none;
+      margin-top: 6px;
+    }
+    button {
+      margin-top: 30px;
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background: #ff6f61;
+      color: white;
+      cursor: pointer;
+      width: 100%;
+    }
+    button:hover { background: #ff3b2f; }
+
+    .result {
+      margin-top: 30px;
+      padding: 20px;
+      background: #1f1f33;
+      border-radius: 10px;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>💨 Cody's Fart Responsibility Assessment 💨</h1>
+
+    <img src="cody.jpg" alt="Primary Test Subject" />
+
+    <form id="fartForm">
+      <div class="question">
+        <h3>1. Did you fart and then deny it?</h3>
+        <label><input type="radio" name="deny" value="yes"> Yes</label>
+        <label><input type="radio" name="deny" value="no"> No</label>
+      </div>
+
+      <div class="question">
+        <h3>2. Rate the smell honestly:</h3>
+        <label><input type="radio" name="smell" value="mild"> Mild</label>
+        <label><input type="radio" name="smell" value="bad"> Bad</label>
+        <label><input type="radio" name="smell" value="toxic"> Toxic</label>
+      </div>
+
+      <div class="question">
+        <h3>3. How long did it linger?</h3>
+        <label><input type="radio" name="time" value="short"> A few seconds</label>
+        <label><input type="radio" name="time" value="medium"> 1–3 minutes</label>
+        <label><input type="radio" name="time" value="long"> Long enough to question life</label>
+      </div>
+
+      <div class="question">
+        <h3>4. Any warning given?</h3>
+        <label><input type="radio" name="warning" value="yes"> Yes</label>
+        <label><input type="radio" name="warning" value="no"> Absolutely not</label>
+      </div>
+
+      <div class="question">
+        <h3>5. Final thoughts (optional apology):</h3>
+        <input type="text" name="comment" placeholder="Type your apology here..." />
+      </div>
+
+      <button type="submit">Submit Assessment</button>
+    </form>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById("fartForm");
+    const resultBox = document.getElementById("result");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault(); // stops page refresh
+
+      const deny = document.querySelector('input[name="deny"]:checked');
+      const smell = document.querySelector('input[name="smell"]:checked');
+      const time = document.querySelector('input[name="time"]:checked');
+      const warning = document.querySelector('input[name="warning"]:checked');
+      const comment = form.elements["comment"].value.trim();
+
+      if (!deny || !smell || !time || !warning) {
+        alert("Answer ALL the questions, sir. This is science.");
+        return;
+      }
+
+      let score = 0;
+      if (deny.value === "yes") score += 3;
+      if (smell.value === "toxic") score += 4;
+      if (time.value === "long") score += 3;
+      if (warning.value === "no") score += 2;
+
+      let verdict = "";
+      if (score <= 3) verdict = "😌 Minor offense. Air freshener recommended.";
+      else if (score <= 6) verdict = "🤢 Moderate violation. Windows should have been opened.";
+      else if (score <= 9) verdict = "🚨 Serious offense. Public apology required.";
+      else verdict = "☠️ Biological warfare. Relationship trust compromised.";
+
+      resultBox.style.display = "block";
+      resultBox.innerHTML = `
+        <h2>Assessment Complete</h2>
+        <p><strong>Verdict:</strong> ${verdict}</p>
+        <p><strong>Score:</strong> ${score} / 12</p>
+        ${comment ? `<p><strong>Your statement:</strong> “${escapeHtml(comment)}”</p>` : ""}
+        <p><em>This report is final and legally binding.</em></p>
+      `;
+    });
+
+    function escapeHtml(str) {
+      return str
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+  </script>
+</body>
+</html>
